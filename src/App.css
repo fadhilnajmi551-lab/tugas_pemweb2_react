@@ -1,0 +1,305 @@
+:root {
+  --warna-latar: #09030b;        
+  --warna-kartu-film: rgba(43, 15, 33, 0.65); 
+  --warna-pink-mewah: #3d142e;   
+  --warna-teks-utama: #fff0f6;   
+  --warna-teks-muted: #cdb4db;   
+  --warna-aksen: #ff79c6;        
+  --warna-garis: rgba(255, 121, 198, 0.25); 
+
+  
+  --warna-bento-biru: rgba(13, 23, 42, 0.75); 
+  --warna-bento-garis: rgba(56, 189, 248, 0.3); 
+  --warna-bento-aksen: #38bdf8;  
+  --warna-bento-muted: #94a3b8; 
+  
+  --warna-emas-rating: #fbbf24; 
+  
+  --font-judul: 'Orbitron', sans-serif;
+  --font-body: 'Space Grotesk', sans-serif;
+  --radius-bento: 14px;
+}
+
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  background-image: linear-gradient(rgba(9, 3, 11, 0.75), rgba(9, 3, 11, 0.85)), 
+                    url('./assets/godzilla.jpg') !important; 
+  background-color: var(--warna-latar) !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-attachment: fixed !important;
+  background-repeat: no-repeat !important;
+  
+  color: var(--warna-teks-utama) !important;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  
+
+  height: 100vh;
+  overflow: hidden; 
+}
+
+
+.container-utama {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.5rem 1.5rem;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+
+.bento-wrapper {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: minmax(75px, auto);
+  gap: 1rem;
+}
+
+.bento-item {
+  background-color: var(--warna-bento-biru) !important; 
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--warna-bento-garis);
+  border-radius: var(--radius-bento);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  
+  
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+
+.bento-item:hover {
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: 0 10px 25px rgba(56, 189, 248, 0.25); 
+  border-color: var(--warna-bento-aksen);
+}
+
+
+.bento-item:active {
+  transform: translateY(-1px) scale(0.98); 
+  box-shadow: 0 4px 10px rgba(56, 189, 248, 0.15);
+  transition: all 0.1s ease;
+}
+
+.bento-avatar {
+  grid-column: span 1;
+  align-items: center;
+  background-color: rgba(17, 34, 64, 0.8) !important;
+}
+
+.bento-utama {
+  grid-column: span 3;
+}
+
+.bento-detail {
+  grid-column: span 1;
+}
+
+.bento-tombol {
+  grid-column: span 2;
+  padding: 0;
+}
+
+
+.inisial-nama {
+  font-family: var(--font-judul);
+  font-size: 2.2rem;
+  font-weight: 900;
+  color: var(--warna-bento-aksen) !important;
+  letter-spacing: 2px;
+  text-shadow: 0 0 8px rgba(56, 189, 248, 0.5);
+}
+
+.badge-premium {
+  align-self: flex-start;
+  font-size: 0.65rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: var(--warna-bento-aksen) !important;
+  margin-bottom: 0.25rem;
+}
+
+.nama-user {
+  font-family: var(--font-judul);
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--warna-teks-utama) !important;
+  letter-spacing: 1px;
+  line-height: 1.1;
+}
+
+
+.sub-status {
+  font-size: 0.85rem;
+  color: var(--warna-bento-muted) !important; 
+  font-weight: 500;
+  margin-top: 0.2rem;
+}
+
+
+.label-bento {
+  font-size: 0.7rem;
+  color: var(--warna-bento-muted) !important; 
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 0.2rem;
+  display: block;
+}
+
+.isi-bento {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--warna-teks-utama) !important;
+}
+
+
+.tombol-zodiak {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  border: 1px solid var(--warna-bento-aksen);
+  border-radius: var(--radius-bento);
+  color: var(--warna-bento-aksen) !important;
+  font-family: var(--font-judul);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.panah-tombol {
+  font-size: 1.1rem;
+  transition: transform 0.3s ease;
+}
+
+.tombol-zodiak:hover {
+  background-color: var(--warna-bento-aksen) !important;
+  color: #09030b !important;
+  box-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
+}
+
+.tombol-zodiak:hover .panah-tombol {
+  transform: translateX(4px);
+}
+
+
+.garis-pembatas {
+  width: 100%;
+  height: 1px;
+  background-color: var(--warna-garis);
+  margin: 1rem 0;
+}
+
+
+.judul-halaman h2 {
+  font-family: var(--font-judul);
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--warna-teks-utama) !important;
+}
+
+
+.sub-judul-halaman {
+  font-size: 0.8rem;
+  color: var(--warna-teks-muted) !important; 
+  margin-bottom: 1rem;
+}
+
+.grid-sinema {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr); 
+  gap: 1rem;
+}
+
+
+.kartu-sinema {
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.kartu-sinema:hover {
+  transform: translateY(-5px);
+}
+
+.kartu-sinema:active {
+  transform: translateY(-1px) scale(0.97);
+}
+
+.wadah-gambar {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/10; 
+  background-color: var(--warna-kartu-film) !important;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 0.5rem;
+  border: 1px solid var(--warna-garis);
+}
+
+.gambar-poster {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+
+.label-skor {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.4rem;
+  background-color: rgba(9, 3, 11, 0.85);
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  
+ 
+  color: var(--warna-emas-rating) !important; 
+  border: 1px solid rgba(251, 191, 36, 0.3);
+  text-shadow: 0 0 4px rgba(251, 191, 36, 0.4);
+}
+
+.detail-sinema h3 {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--warna-teks-utama) !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+.detail-sinema p {
+  font-size: 0.75rem;
+  color: var(--warna-teks-muted) !important; 
+}
+
+
+.kaki-halaman {
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--warna-garis);
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--warna-teks-muted) !important;
+}
